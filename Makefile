@@ -11,7 +11,8 @@ COVERAGE_DIR := $(ARTIFACTS)/coverage-report
 COVERAGE_REPORT := $(COVERAGE_DIR)/index.html
 
 # Coverage report (ReportGenerator, a local tool: .config/dotnet-tools.json); the same exclusions as SonarQube, plus the migrations tool
-COBERTURA_COVERAGE := --coverage --coverage-output-format cobertura
+# No merged coverage file (--no-artifact-post-processing): the merge would leave an empty TestResults folder in the root
+COBERTURA_COVERAGE := --coverage --coverage-output-format cobertura --no-artifact-post-processing
 REPORT_ASSEMBLY_FILTERS := +Archetypes.Api;+Aurore.Archetypes.*;-Aurore.Archetypes.Api.Tools.Migrations
 REPORT_CLASS_FILTERS := -Aurore.Archetypes.Api.App.Api.Playground.*;-Program
 REPORTGENERATOR := dotnet tool run reportgenerator "-reports:$(TEST_RESULTS)/*.cobertura.xml" "-targetdir:$(COVERAGE_DIR)" "-reporttypes:Html;TextSummary" "-assemblyfilters:$(REPORT_ASSEMBLY_FILTERS)" "-classfilters:$(REPORT_CLASS_FILTERS)"
@@ -28,7 +29,7 @@ SONAR_COVERAGE_EXCLUSIONS := src/App.Api/Playground/**,src/App.Api/Program.cs
 SONAR_EXCLUSIONS := tools/Tools.Migrations/History/**
 SONAR_BEGIN := dotnet sonarscanner begin /k:"$(SONAR_PROJECT_NAME)" /d:sonar.host.url="$(SONAR_HOST)" /d:sonar.token="$(SONAR_TOKEN)" /d:sonar.cs.vscoveragexml.reportsPaths="$(SONAR_COVERAGE)" /d:sonar.exclusions="$(SONAR_EXCLUSIONS)" /d:sonar.coverage.exclusions="$(SONAR_COVERAGE_EXCLUSIONS)"
 SONAR_END := dotnet sonarscanner end /d:sonar.token="$(SONAR_TOKEN)"
-XML_COVERAGE := --coverage --coverage-output-format xml
+XML_COVERAGE := --coverage --coverage-output-format xml --no-artifact-post-processing
 
 # Migrations and database
 CONNECTION ?= Host=127.0.0.1;Database=archetypes-api;Username=postgres;Password=postgres
