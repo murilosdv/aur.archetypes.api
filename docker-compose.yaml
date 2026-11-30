@@ -26,21 +26,6 @@ services:
       - archetypes
       - devsbx
 
-  tests:
-    profiles: [tests]
-    build:
-      context: .
-      target: test
-    image: aur/archetypes-api:tests
-    environment:
-      TEST_POSTGRES_HOST: sbx-postgres
-      TEST_KEYCLOAK_AUTHORITY: http://sbx-keycloak:8080/realms/aurorelabs
-      IdentityProvider__AuthorityUrl: http://sbx-keycloak:8080/realms/aurorelabs
-    volumes:
-      - ./artifacts:/src/artifacts
-    networks:
-      - devsbx
-
 networks:
   archetypes: {}
   devsbx:

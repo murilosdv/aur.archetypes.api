@@ -9,7 +9,7 @@ A complete, runnable **HTTP API** to copy when you start a new one. It is a smal
 - **Authentication and authorization** with Keycloak bearer tokens and a read-only API key ([authentication](./docs/guides/authentication.md)).
 - **Typed, strictly validated settings** with Staging and Production overrides ([settings](./docs/guides/app-settings.md)).
 - **PostgreSQL with migrations** in a tools project ([database](./docs/guides/database.md)).
-- **A Dockerfile and compose file** for the service and for the containerized tests ([running it](./docs/guides/deployment.md)).
+- **A Dockerfile and compose file** for the service ([running it](./docs/guides/deployment.md)).
 - **Tests:** unit tests with no services, and integration tests on PostgreSQL and Keycloak ([testing](./docs/instructions/testing.md)).
 - **A playground** of platform features (caching, rate limiting, idempotency, HTTP dependencies, …) that you delete when you do not need it ([the playground](./docs/guides/playground.md)).
 
@@ -23,7 +23,7 @@ docs/     guides (how this service works), instructions (testing, conventions, c
 
 ## Run it
 
-**Prerequisites:** the .NET SDK (`global.json`), Docker, the shared **devsbx** running (`make sbx-up`: PostgreSQL, Keycloak and Mailpit; see [testing](./docs/instructions/testing.md#services)), and nothing else for the foundation packages: they come from nuget.org (see [installing](https://github.com/murilosdv/aur.foundation/blob/main/docs/installing.md)).
+**Prerequisites:** the .NET SDK (`global.json`), Docker, the shared **devsbx** running (`make sbx-up`: PostgreSQL, Keycloak and Mailpit; see [testing](./docs/instructions/testing.md#services)). The .NET tools come with the repository (`.config/dotnet-tools.json`, restored by `make tools` and by every target that uses them), and nothing else is needed for the foundation packages: they come from nuget.org (see [installing](https://github.com/murilosdv/aur.foundation/blob/main/docs/installing.md)).
 
 ```
 make db-reset      # drops and recreates the database from the model (InitialDb); see the database guide
@@ -37,7 +37,7 @@ The API documentation is at the Scalar page in Development, and the [Bruno](http
 ```
 dotnet test --solution Archetypes.Api.slnx     # everything; needs the devsbx
 make test-unit                                        # no services
-make test                                             # in a Linux container, with a coverage report
+make test                                             # starts the devsbx, everything with a coverage report
 ```
 
 ## Make it yours

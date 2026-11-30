@@ -7,7 +7,14 @@ export MSYS2_ARG_CONV_EXCL := *
 SOLUTION := Archetypes.Api.slnx
 ARTIFACTS := artifacts
 TEST_RESULTS := $(ARTIFACTS)/test-results
-COVERAGE_REPORT := $(ARTIFACTS)/coverage-report/index.html
+COVERAGE_DIR := $(ARTIFACTS)/coverage-report
+COVERAGE_REPORT := $(COVERAGE_DIR)/index.html
+
+# Coverage report (ReportGenerator, a local tool: .config/dotnet-tools.json); the same exclusions as SonarQube, plus the migrations tool
+COBERTURA_COVERAGE := --coverage --coverage-output-format cobertura
+REPORT_ASSEMBLY_FILTERS := +Archetypes.Api;+Aurore.Archetypes.*;-Aurore.Archetypes.Api.Tools.Migrations
+REPORT_CLASS_FILTERS := -Aurore.Archetypes.Api.App.Api.Playground.*;-Program
+REPORTGENERATOR := dotnet tool run reportgenerator "-reports:$(TEST_RESULTS)/*.cobertura.xml" "-targetdir:$(COVERAGE_DIR)" "-reporttypes:Html;TextSummary" "-assemblyfilters:$(REPORT_ASSEMBLY_FILTERS)" "-classfilters:$(REPORT_CLASS_FILTERS)"
 
 # devsbx
 SBX_DIR ?= ../aur.devsbx
@@ -35,7 +42,15 @@ EF_DATABASE := $(EF) database
 EF_ARGS := --project $(MIGRATIONS)
 EF_CONNECTION := -- "$(CONNECTION)"
 
-.PHONY: sbx-up sbx-down sonar test test-local test-unit report clean migration-add migration-remove migration-script migration-check db-update db-drop db-reset
+.PHONY: tools tools-update sbx-up sbx-down sonar test test-unit report clean migration-add migration-remove migration-script migration-check db-update db-drop db-reset
+
+## Tools: the .NET tools of .config/dotnet-tools.json; tools-update moves them all to their latest version (commit the manifest) ##
+
+tools:
+	dotnet tool restore
+
+tools-update:
+	dotnet tool update --all --local
 
 ## devsbx ##
 
@@ -47,7 +62,7 @@ sbx-down:
 
 ## SonarQube: starts the devsbx with SonarQube and leaves it running; make sonar-down (devsbx) removes it ##
 
-sonar:
+sonar: tools
 	$(SBX) docker-up PROFILE=sonar
 	rm -rf $(TEST_RESULTS)
 	@$(SONAR_BEGIN)
@@ -55,13 +70,13 @@ sonar:
 	dotnet test --solution $(SOLUTION) $(XML_COVERAGE)
 	@$(SONAR_END)
 
-## Tests ##
+## Tests: make test starts the devsbx first (nothing happens when it is already up), runs everything with coverage, then the report ##
 
-test:
-	docker compose --profile tests run --build --rm tests
-
-test-local:
-	dotnet test --solution $(SOLUTION)
+test: tools sbx-up
+	rm -rf $(TEST_RESULTS) $(COVERAGE_DIR)
+	dotnet test --solution $(SOLUTION) $(COBERTURA_COVERAGE)
+	$(REPORTGENERATOR)
+	cat $(COVERAGE_DIR)/Summary.txt
 
 test-unit:
 	dotnet test --project tests/Tests/Tests.csproj
@@ -77,28 +92,28 @@ clean:
 
 ## Migrations ##
 
-migration-add:
+migration-add: tools
 	$(EF_MIGRATIONS) add "$(or $(NAME),$(INITIAL))" $(EF_ARGS) --output-dir $(HISTORY) $(EF_CONNECTION)
 
-migration-remove:
+migration-remove: tools
 	$(EF_MIGRATIONS) remove $(EF_ARGS) $(EF_CONNECTION)
 
-migration-script:
+migration-script: tools
 	$(EF_MIGRATIONS) script $(EF_ARGS) $(EF_CONNECTION)
 
-migration-check:
+migration-check: tools
 	$(EF_MIGRATIONS) has-pending-model-changes $(EF_ARGS) $(EF_CONNECTION)
 
 ## Database ##
 
-db-update:
+db-update: tools
 	$(EF_DATABASE) update $(EF_ARGS) $(EF_CONNECTION)
 
-db-drop:
+db-drop: tools
 	$(EF_DATABASE) drop $(EF_ARGS) --force $(EF_CONNECTION)
 
 # One migration, InitialDb, while the model is in development: drop, forget every migration, create it again and apply it
-db-reset:
+db-reset: tools
 	-$(EF_DATABASE) drop $(EF_ARGS) --force $(EF_CONNECTION)
 	-while $(EF_MIGRATIONS) remove $(EF_ARGS) $(EF_CONNECTION); do :; done
 	$(EF_MIGRATIONS) add $(INITIAL) $(EF_ARGS) --output-dir $(HISTORY) $(EF_CONNECTION)

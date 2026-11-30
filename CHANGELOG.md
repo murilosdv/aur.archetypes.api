@@ -17,7 +17,7 @@ Read [the instructions file](./docs/instructions/changelog.md) to learn what and
 - `Tools.Migrations` for the Entity Framework tools, with the initial migration, and `make` targets for migrations and the database (`make db-reset` recreates it while the model is in development).
 - Reporting a comment (`POST /v1/posts/{id}/comments/{commentId}/report`), with a shared email service (`IEmailSender`) that also tells the moderators when a post is published; the devsbx has a Mailpit to read the emails.
 - A [Bruno](https://www.usebruno.com) collection (`bruno`) in the OpenCollection YAML format with the sign-in requests, the blog story and the playground examples.
-- A Dockerfile (non-root, port 8080), a compose file for the devsbx and a containerized test run with a coverage report. The foundation comes from nuget.org, so the image build needs no credentials.
+- A Dockerfile (non-root, port 8080), a compose file for the devsbx, and `make test`, which starts the devsbx and runs every test with a coverage report. The foundation comes from nuget.org, so the image build needs no credentials.
 - Unit tests of the settings files and input rules, and integration tests against a real PostgreSQL and real Keycloak tokens.
 - Code conventions (files and folders, names, style, comments), and a `Shared` folder for what endpoints or features have in common.
 - Guides: architecture, the blog, authentication, adding a feature, settings, the database, running it, the playground, using the project as a template, and testing.
