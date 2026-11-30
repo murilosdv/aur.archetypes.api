@@ -34,7 +34,7 @@ public sealed class EmailOptionsValidatorTests
         Assert.True(result.IsValid, string.Join("; ", result.Errors.Select(x => x.ErrorMessage)));
     }
 
-    [Fact(DisplayName = "The Mailpit of the dev-sbx is valid in development, without encryption and on this machine")]
+    [Fact(DisplayName = "The Mailpit of the devsbx is valid in development, without encryption and on this machine")]
     public void DevelopmentAcceptsALocalServerWithoutEncryption()
     {
         // Arrange
@@ -47,7 +47,7 @@ public sealed class EmailOptionsValidatorTests
         Assert.True(result.IsValid);
     }
 
-    [Theory(DisplayName = "Production refuses a mail server on this machine or in the dev-sbx, and a connection that is not encrypted")]
+    [Theory(DisplayName = "Production refuses a mail server on this machine or in the devsbx, and a connection that is not encrypted")]
     [InlineData("localhost", true)]
     [InlineData("127.0.0.1", true)]
     [InlineData("sbx-mailpit", true)]

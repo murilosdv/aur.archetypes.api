@@ -31,7 +31,7 @@ Entities are in `src/Core/Domain`, configurations in `src/Infra/Contexts/Configu
 | Write, change and publish posts | no | yes (own) | yes (any) |
 | Delete comments and posts | no | no | yes |
 
-Roles come from the token; the scopes `api.read` and `api.write` (`AppScopes` in Core) come from the client. In the dev-sbx Keycloak (realm `aurorelabs`), as machine callers: `caller-alice` is a reader, `caller-bob` an editor and admin.
+Roles come from the token; the scopes `api.read` and `api.write` (`AppScopes` in Core) come from the client. In the devsbx Keycloak (realm `aurorelabs`), as machine callers: `caller-alice` is a reader, `caller-bob` an editor and admin.
 The API key client in `appsettings.Development.json` can only read.
 
 ## Endpoints (`/v1`)
@@ -64,7 +64,7 @@ Without a profile, writing a post or comment, or reporting one, is a 409 `author
 
 ## Trying it
 
-With the dev-sbx up (PostgreSQL, Keycloak, and this service as a container at `http://127.0.0.1:5000`; see [running it](./deployment.md)), open the [Bruno collection](../../bruno/README.md) and run the `Auth` folder, then `Blog`, in order. The tokens come from Keycloak and the ids from the answers. The environment `Local` points at the container (`http://127.0.0.1:5000`); change `host` for a service run from the IDE (apply the migration to a local database first, see [database](./database.md)). You can also sign in on the API documentation page.
+With the devsbx up (PostgreSQL, Keycloak, and this service as a container at `http://127.0.0.1:5000`; see [running it](./deployment.md)), open the [Bruno collection](../../bruno/README.md) and run the `Auth` folder, then `Blog`, in order. The tokens come from Keycloak and the ids from the answers. The environment `Local` points at the container (`http://127.0.0.1:5000`); change `host` for a service run from the IDE (apply the migration to a local database first, see [database](./database.md)). You can also sign in on the API documentation page.
 
 The story: `PUT /authors/me`, `POST /posts`, `POST /posts/{id}/publish`, `POST /posts/{id}/comments`, `GET /posts/{id}/comments`.
 
@@ -79,6 +79,6 @@ The story: `PUT /authors/me`, `POST /posts`, `POST /posts/{id}/publish`, `POST /
 | `SmtpEmailSender` | `Infra/Clients/Email` | The implementation, over the SMTP server of `Email` in the settings (`Host`, `Port`, `EnableSsl`, `Username`, `Password`, `From`). |
 | `EmailOptions` | `Core/Settings`, validated by `EmailOptionsValidator` | `ModeratorAddresses` is who receives the reports. Production refuses a local server and a connection that is not encrypted. |
 
-In development the server is the Mailpit of the dev-sbx: it keeps every email and sends none. Read them at `http://127.0.0.1:8025`. The tests replace the sender with `RecordingEmailSender`, so they read what would have been sent and can make the server "go down".
+In development the server is the Mailpit of the devsbx: it keeps every email and sends none. Read them at `http://127.0.0.1:8025`. The tests replace the sender with `RecordingEmailSender`, so they read what would have been sent and can make the server "go down".
 
 An outbox (the email written in the same transaction as the report, sent by a background service) is what makes the notice reliable; here a failure is only logged, to keep the example small.

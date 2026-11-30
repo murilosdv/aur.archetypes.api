@@ -9,8 +9,8 @@ ARTIFACTS := artifacts
 TEST_RESULTS := $(ARTIFACTS)/test-results
 COVERAGE_REPORT := $(ARTIFACTS)/coverage-report/index.html
 
-# Dev-sbx
-SBX_DIR ?= ../.dev-sbx
+# devsbx
+SBX_DIR ?= ../aur.devsbx
 SBX := $(MAKE) -C $(SBX_DIR)
 
 # SonarQube (SONAR_TOKEN is a secret: .env)
@@ -37,7 +37,7 @@ EF_CONNECTION := -- "$(CONNECTION)"
 
 .PHONY: sbx-up sbx-down sonar test test-local test-unit report clean migration-add migration-remove migration-script migration-check db-update db-drop db-reset
 
-## Dev-sbx ##
+## devsbx ##
 
 sbx-up:
 	$(SBX) docker-up
@@ -45,7 +45,7 @@ sbx-up:
 sbx-down:
 	$(SBX) docker-down
 
-## SonarQube: starts the dev-sbx with SonarQube and leaves it running; make sonar-down (dev-sbx) removes it ##
+## SonarQube: starts the devsbx with SonarQube and leaves it running; make sonar-down (devsbx) removes it ##
 
 sonar:
 	$(SBX) docker-up PROFILE=sonar

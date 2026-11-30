@@ -23,7 +23,7 @@ docs/     guides (how this service works), instructions (testing, conventions, c
 
 ## Run it
 
-**Prerequisites:** the .NET SDK (`global.json`), Docker, the shared **dev-sbx** running (`make sbx-up`: PostgreSQL, Keycloak and Mailpit; see [testing](./docs/instructions/testing.md#services)), and nothing else for the foundation packages: they come from nuget.org (see [installing](https://github.com/murilosdv/aur.foundation/blob/main/docs/installing.md)).
+**Prerequisites:** the .NET SDK (`global.json`), Docker, the shared **devsbx** running (`make sbx-up`: PostgreSQL, Keycloak and Mailpit; see [testing](./docs/instructions/testing.md#services)), and nothing else for the foundation packages: they come from nuget.org (see [installing](https://github.com/murilosdv/aur.foundation/blob/main/docs/installing.md)).
 
 ```
 make db-reset      # drops and recreates the database from the model (InitialDb); see the database guide
@@ -35,7 +35,7 @@ The API documentation is at the Scalar page in Development, and the [Bruno](http
 ## Test it
 
 ```
-dotnet test --solution Archetypes.Api.slnx     # everything; needs the dev-sbx
+dotnet test --solution Archetypes.Api.slnx     # everything; needs the devsbx
 make test-unit                                        # no services
 make test                                             # in a Linux container, with a coverage report
 ```
@@ -51,10 +51,10 @@ make test                                             # in a Linux container, wi
 | [Architecture](./docs/guides/architecture.md) | The four projects, the dependency rule, the path of a request, where each kind of code goes. |
 | [The blog](./docs/guides/blog.md) | The domain, who can do what, the endpoints, where the rules live. |
 | [Adding a feature](./docs/guides/adding-a-feature.md) | A use case from entity to tests. |
-| [Authentication](./docs/guides/authentication.md) | Tokens, roles, scopes, API key, the caller, the dev-sbx identities. |
+| [Authentication](./docs/guides/authentication.md) | Tokens, roles, scopes, API key, the caller, the devsbx identities. |
 | [Application settings](./docs/guides/app-settings.md) | Binding, validation, environments, adding a setting. |
 | [Database](./docs/guides/database.md) | Settings, where things go, migrations. |
-| [Running it](./docs/guides/deployment.md) | The image, container settings, the proxy, health, the dev-sbx. |
+| [Running it](./docs/guides/deployment.md) | The image, container settings, the proxy, health, the devsbx. |
 | [The playground](./docs/guides/playground.md) | The platform examples and how to delete them. |
 | [Using this as a template](./docs/guides/using-as-a-template.md) | Rename, clean up, replace the domain. |
 | [Testing](./docs/instructions/testing.md) | What is tested, the services, how to run. |

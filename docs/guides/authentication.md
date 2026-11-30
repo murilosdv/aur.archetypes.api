@@ -28,16 +28,16 @@ Both arrive as the same thing in the code: a `ClaimsPrincipal` with roles and sc
 
 | Key | Here |
 |---|---|
-| `IdentityProvider:AuthorityUrl` | `http://127.0.0.1:8080/realms/aurorelabs` in development: the dev-sbx Keycloak. Production must be https and not local. |
+| `IdentityProvider:AuthorityUrl` | `http://127.0.0.1:8080/realms/aurorelabs` in development: the devsbx Keycloak. Production must be https and not local. |
 | `IdentityProvider:Audience` | `api` |
 | `IdentityProvider:Provider` | `Keycloak` (roles from `realm_access` and `resource_access.api`) |
 | `IdentityProvider:Scopes` | `api.read`, `api.write`: offered by the documentation page |
 | `ApiDocs:OAuthClientId` | `api-docs`: the public PKCE client the Scalar page signs in with |
 | `ApiKeys` | the `local-tester` client |
 
-## The dev-sbx identities
+## The devsbx identities
 
-The dev-sbx Keycloak (realm `aurorelabs`) has what the tests and the Bruno collection use:
+The devsbx Keycloak (realm `aurorelabs`) has what the tests and the Bruno collection use:
 
 | Identity | Type | Roles | Use |
 |---|---|---|---|

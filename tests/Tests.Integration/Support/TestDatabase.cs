@@ -11,7 +11,7 @@ namespace Aurore.Archetypes.Api.Tests.Integration.Support;
 
 public sealed class TestDatabase : IAsyncDisposable
 {
-    private const string ServerHint = "The tests need a PostgreSQL server on 127.0.0.1:5432 with the user and password 'postgres': the dev-sbx infrastructure has one (see docs/instructions/testing.md).";
+    private const string ServerHint = "The tests need a PostgreSQL server on 127.0.0.1:5432 with the user and password 'postgres': the devsbx infrastructure has one (see docs/instructions/testing.md).";
 
     private TestDatabase(string name, PostgresOptions options)
     {

@@ -28,7 +28,7 @@ Production refuses a local host.
 
 ## Migrations
 
-The tool project exists only for the EF tools. The connection string is the first argument after `--`; the dev-sbx database is on `127.0.0.1:5432`, and the first update creates `archetypes-api`:
+The tool project exists only for the EF tools. The connection string is the first argument after `--`; the devsbx database is on `127.0.0.1:5432`, and the first update creates `archetypes-api`:
 
 ```
 dotnet ef migrations add InitialDb --project tools/Tools.Migrations --output-dir History -- "Host=127.0.0.1;Database=archetypes-api;Username=postgres;Password=postgres"

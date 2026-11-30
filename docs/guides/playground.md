@@ -45,4 +45,4 @@ Unused by any endpoint and kept as examples of the settings: the rate limit poli
 
 Shared with the blog and the tests, so they stay: `ApiKeys` (the client `local-tester`), `IdentityProvider`, `Pagination`, `RequestPipeline:Idempotency`, `Postgres`, `HealthChecks`, `Telemetry` and the rest.
 
-Afterwards, build and run `make test-unit` and `make test`. The dev-sbx Keycloak realm has nothing of the examples.
+Afterwards, build and run `make test-unit` and `make test`. The devsbx Keycloak realm has nothing of the examples.

@@ -11,7 +11,7 @@ public static class KeycloakTokens
 {
     private static readonly string _authority = Environment.GetEnvironmentVariable("TEST_KEYCLOAK_AUTHORITY") ?? "http://127.0.0.1:8080/realms/aurorelabs";
     private const string Secret = "local-dev-secret";
-    private const string ComposeHint = "Start the dev-sbx infrastructure first (.dev-sbx/docker-compose.yaml: PostgreSQL, Keycloak), see docs/instructions/testing.md.";
+    private const string ComposeHint = "Start the devsbx infrastructure first (aur.devsbx/docker-compose.yaml: PostgreSQL, Keycloak), see docs/instructions/testing.md.";
 
     public static async Task<string> RequestAsync(string caller, CancellationToken cancellationToken)
     {

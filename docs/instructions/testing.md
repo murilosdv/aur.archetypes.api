@@ -20,8 +20,8 @@ Our own logic, never the framework or a package: a test that would pass with our
 
 ## Services
 
-These tests use the real PostgreSQL and Keycloak because a fake only proves the fake works (SQL translation, the claims Keycloak really writes, how roles and scopes reach the application). **The dev-sbx must be up**:
-the infrastructure shared by every project of the machine (`.dev-sbx/docker-compose.yaml`). Start it with `make sbx-up` (PostgreSQL is the default database; `make sbx-down` removes its containers); it runs on its own, so nothing of it belongs to this repository. Without it the tests fail with a message saying what to start; they never skip, since a silent skip hides regressions.
+These tests use the real PostgreSQL and Keycloak because a fake only proves the fake works (SQL translation, the claims Keycloak really writes, how roles and scopes reach the application). **The devsbx must be up**:
+the infrastructure shared by every project of the machine (`aur.devsbx/docker-compose.yaml`). Start it with `make sbx-up` (PostgreSQL is the default database; `make sbx-down` removes its containers); it runs on its own, so nothing of it belongs to this repository. Without it the tests fail with a message saying what to start; they never skip, since a silent skip hides regressions.
 
 - **PostgreSQL** on `127.0.0.1:5432`, `postgres` / `postgres`. Each test class creates a database `archetypes_<guid>` from the model and drops it afterwards.
 - **Keycloak** at `http://127.0.0.1:8080`, realm `aurorelabs`, audience `api`, scopes `api.read` and `api.write`. Machine callers (client credentials, secret `local-dev-secret`): `caller-alice`, `caller-bob`, `caller-carol`, `caller-dave`, called alice, bob, carol and dave in the tests.
@@ -36,12 +36,12 @@ WSL stops idle distributions after a few seconds, taking Docker with it; keep a 
 ```
 dotnet test --solution Archetypes.Api.slnx
 dotnet test --project tests/Tests/Tests.csproj                           # unit only, no services
-dotnet test --project tests/Tests.Integration/Tests.Integration.csproj   # needs the dev-sbx
+dotnet test --project tests/Tests.Integration/Tests.Integration.csproj   # needs the devsbx
 make test                                                                # everything in a Linux container, with coverage
 ```
 
-`make` also has `test-local`, `test-unit`, `report` (opens the coverage report), `clean`, `sbx-up` / `sbx-down` for the dev-sbx and `sonar` (starts the dev-sbx with SonarQube, begin, build, tests with coverage, end, and leaves SonarQube running so the result can be read (`make sonar-down` in the dev-sbx removes it); the token is `SONAR_TOKEN` in `.env`). Results go to `artifacts/test-results`.
-The container run is the `test` stage of the `Dockerfile`; it joins the `dev-sbx` network, so PostgreSQL is `sbx-postgres` (`TEST_POSTGRES_HOST`) and Keycloak is `sbx-keycloak:8080` (`TEST_KEYCLOAK_AUTHORITY`, and `IdentityProvider__AuthorityUrl` for the application): Keycloak has a fixed public URL (`http://127.0.0.1:8080`), so every token has the same issuer wherever it was asked; the container only uses the other name to reach Keycloak.
+`make` also has `test-local`, `test-unit`, `report` (opens the coverage report), `clean`, `sbx-up` / `sbx-down` for the devsbx and `sonar` (starts the devsbx with SonarQube, begin, build, tests with coverage, end, and leaves SonarQube running so the result can be read (`make sonar-down` in the devsbx removes it); the token is `SONAR_TOKEN` in `.env`). Results go to `artifacts/test-results`.
+The container run is the `test` stage of the `Dockerfile`; it joins the `devsbx` network, so PostgreSQL is `sbx-postgres` (`TEST_POSTGRES_HOST`) and Keycloak is `sbx-keycloak:8080` (`TEST_KEYCLOAK_AUTHORITY`, and `IdentityProvider__AuthorityUrl` for the application): Keycloak has a fixed public URL (`http://127.0.0.1:8080`), so every token has the same issuer wherever it was asked; the container only uses the other name to reach Keycloak.
 The coverage report is `artifacts/coverage-report/index.html`.
 
 ## What is left out of coverage

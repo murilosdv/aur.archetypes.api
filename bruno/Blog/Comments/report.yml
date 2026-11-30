@@ -31,4 +31,4 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: true
 
-docs: "The moderators receive an email with the post, the comment, its author and the reason: read it in the Mailpit of the dev-sbx (http://127.0.0.1:8025). The report is kept even when the mail server is down."
+docs: "The moderators receive an email with the post, the comment, its author and the reason: read it in the Mailpit of the devsbx (http://127.0.0.1:8025). The report is kept even when the mail server is down."

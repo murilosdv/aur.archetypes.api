@@ -22,7 +22,7 @@ If you use another prefix for telemetry and headers, call `PlatformNames.UsePref
 
 ## 2. Identity provider
 
-The dev-sbx realm `aurorelabs` and its clients (`api`, `api-docs`, `caller-*`, `aur-archetypes-api`) belong to the dev-sbx. For a real service set `IdentityProvider` (authority, audience, scopes, provider kind), `ApiDocs:OAuthClientId` and the scopes in `AppScopes`; remove the `ApiKeys` client `local-tester` or replace it. See [authentication](./authentication.md).
+The devsbx realm `aurorelabs` and its clients (`api`, `api-docs`, `caller-*`, `aur-archetypes-api`) belong to the devsbx. For a real service set `IdentityProvider` (authority, audience, scopes, provider kind), `ApiDocs:OAuthClientId` and the scopes in `AppScopes`; remove the `ApiKeys` client `local-tester` or replace it. See [authentication](./authentication.md).
 
 ## 3. Delete the playground
 
@@ -35,7 +35,7 @@ The blog is the example business. To swap it:
 1. Delete the entities (including `CommentReport`), configurations and `DbSet`s, the features, the endpoints and their tests, `BlogRules`, the blog errors in `AppErrors`, `bruno/Blog` and [the blog guide](./blog.md).
 2. Generate a new initial migration for your model: `make db-reset` drops the database, removes the blog migration and creates `InitialDb` from your entities.
 3. Add yours following [adding a feature](./adding-a-feature.md).
-4. Keep the scaffolding: `Caller`, `AppScopes`, the unique violation registration in `AddAppDatabase`, the settings and their tests, and `bruno/Auth`. The email service (`IEmailSender`, `SmtpEmailSender`, `ModerationEmails`, the `Email` settings and the Mailpit of the dev-sbx) is kept as the example of a service shared by features; delete it, with `EmailOptions` and its validator, if you do not send email.
+4. Keep the scaffolding: `Caller`, `AppScopes`, the unique violation registration in `AddAppDatabase`, the settings and their tests, and `bruno/Auth`. The email service (`IEmailSender`, `SmtpEmailSender`, `ModerationEmails`, the `Email` settings and the Mailpit of the devsbx) is kept as the example of a service shared by features; delete it, with `EmailOptions` and its validator, if you do not send email.
 
 ## 5. Check
 
