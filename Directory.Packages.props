@@ -4,7 +4,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Aurore.Foundation.AspNetCore" Version="1.0.0-preview.4" />
+    <PackageVersion Include="Aurore.Foundation.AspNetCore" Version="1.0.0-preview.5" />
     <PackageVersion Include="Aurore.Foundation.Core" Version="1.0.0-preview.4" />
     <PackageVersion Include="Aurore.Foundation.EntityFrameworkCore.Postgres" Version="1.0.0-preview.4" />
     <PackageVersion Include="Aurore.Foundation.OpenApi.Scalar" Version="1.0.0-preview.4" />
