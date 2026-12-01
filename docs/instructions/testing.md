@@ -38,9 +38,11 @@ dotnet test --solution Archetypes.Api.slnx
 dotnet test --project tests/Tests/Tests.csproj                           # unit only, no services
 dotnet test --project tests/Tests.Integration/Tests.Integration.csproj   # needs the devsbx
 make test                                                                # starts the devsbx, everything with coverage and the report
+make wsl-test                                                            # the same, in WSL
 ```
 
 `make test` runs every test project with coverage, then the coverage report (`artifacts/coverage-report/index.html`, with its summary printed). `make` also has `test-unit`, `report` (opens the coverage report), `clean`, `sbx-up` / `sbx-down` for the devsbx and `sonar` (starts the devsbx with SonarQube, begin, build, tests with coverage, end, and leaves SonarQube running so the result can be read (`make sonar-down` in the devsbx removes it); the token is `SONAR_TOKEN` in `.env`). Results go to `artifacts/test-results`.
+`make wsl-test` does the same in WSL, for when Windows blocks the test binaries (Smart App Control), from Windows or from a WSL shell: it copies the repository to `~/.cache/aur/<repo>` in the Linux file system (no `bin` and `obj` shared with Windows, and faster than `/mnt/d`), runs the tests there and brings back `artifacts/` (so `make report` works as usual) and the files the run changed. WSL needs the .NET SDK of `global.json`, `make` and `rsync`. `make wsl-test-unit` is `make test-unit` in WSL.
 The .NET tools (ReportGenerator, the SonarQube scanner and the EF tools) are local tools in `.config/dotnet-tools.json`, at fixed versions: `make test`, `make sonar` and the migration and database targets restore them first, `make tools` does only that, and `make tools-update` moves every one to its latest version (commit the manifest it rewrites).
 
 ## What is left out of coverage

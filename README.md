@@ -38,6 +38,7 @@ The API documentation is at the Scalar page in Development, and the [Bruno](http
 dotnet test --solution Archetypes.Api.slnx     # everything; needs the devsbx
 make test-unit                                        # no services
 make test                                             # starts the devsbx, everything with a coverage report
+make wsl-test                                         # the same, in WSL (when Windows blocks the test binaries)
 ```
 
 ## Make it yours

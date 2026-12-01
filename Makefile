@@ -21,6 +21,17 @@ REPORTGENERATOR := dotnet tool run reportgenerator "-reports:$(TEST_RESULTS)/*.c
 SBX_DIR ?= ../aur.devsbx
 SBX := $(MAKE) -C $(SBX_DIR)
 
+# WSL: a target run in Linux, where Smart App Control does not block the test binaries; from Windows through wsl, from WSL directly.
+# It runs on a copy in the Linux file system (~/.cache/aur/<repo>: no bin and obj shared with Windows, and faster than /mnt/d).
+# Afterwards artifacts/ comes back, and so do the files the target changed (dotnet format, a new migration); a file edited here
+# during the run is newer and stays (rsync --update). A file the target deletes is not deleted here.
+WSL_DIR := ~/.cache/aur/$(notdir $(CURDIR))
+WSL_SHELL := $(if $(filter Linux,$(shell uname -s)),bash -c,wsl --cd "$(CURDIR)" -e bash -lc)
+WSL_SYNC := mkdir -p $(WSL_DIR) && rsync -a --delete --exclude bin/ --exclude obj/ --exclude $(ARTIFACTS)/ ./ $(WSL_DIR)/
+WSL_BACK := rsync -a --update --exclude bin/ --exclude obj/ --exclude $(ARTIFACTS)/ --exclude .git/ $(WSL_DIR)/ ./
+WSL_ARTIFACTS := rm -rf $(ARTIFACTS) && { [ ! -d $(WSL_DIR)/$(ARTIFACTS) ] || cp -r $(WSL_DIR)/$(ARTIFACTS) .; }
+wsl = $(WSL_SHELL) '$(WSL_SYNC) && make -C $(WSL_DIR) $(1) SBX_DIR="$$(pwd)/$(SBX_DIR)"; status=$$?; $(WSL_BACK); $(WSL_ARTIFACTS); exit $$status'
+
 # SonarQube (SONAR_TOKEN is a secret: .env)
 SONAR_HOST ?= http://127.0.0.1:9000
 SONAR_PROJECT_NAME ?= aur.archetypes.api
@@ -43,7 +54,7 @@ EF_DATABASE := $(EF) database
 EF_ARGS := --project $(MIGRATIONS)
 EF_CONNECTION := -- "$(CONNECTION)"
 
-.PHONY: tools tools-update sbx-up sbx-down sonar test test-unit report clean migration-add migration-remove migration-script migration-check db-update db-drop db-reset
+.PHONY: tools tools-update sbx-up sbx-down sonar test test-unit wsl-test wsl-test-unit report clean migration-add migration-remove migration-script migration-check db-update db-drop db-reset
 
 ## Tools: the .NET tools of .config/dotnet-tools.json; tools-update moves them all to their latest version (commit the manifest) ##
 
@@ -84,6 +95,14 @@ test-unit:
 
 report:
 	cmd.exe /c start $(subst /,\,$(COVERAGE_REPORT))
+
+## WSL: a target of this Makefile, run in WSL; wsl-<target> runs <target> ##
+
+wsl-test:
+	$(call wsl,test)
+
+wsl-test-unit:
+	$(call wsl,test-unit)
 
 ## Clean ##
 
