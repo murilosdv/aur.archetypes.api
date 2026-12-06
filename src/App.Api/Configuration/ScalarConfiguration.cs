@@ -49,7 +49,7 @@ internal static class ScalarConfiguration
         app.MapScalarApiReference(options => options
             .WithTitle(appSettings.AppInformation.Component.ToTitleCase())
             .WithTheme(ScalarTheme.Default)
-            .WithDefaultHttpClient(ScalarTarget.Shell, ScalarClient.Curl)
+            .WithStandardHttpClients()
             .WithStandardAuthentication(appSettings.IdentityProvider, appSettings.ApiDocs));
 
         return app;
