@@ -1,0 +1,35 @@
+info:
+  name: Create an order
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/results/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{ "email": "buyer-{{$guid}}@example.com", "quantity": 2 }'
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("resultsOrderId", res.body.id);
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+    - expression: res.body.status
+      operator: eq
+      value: pending
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "A Result turned into 201 Created with a Location. The email is new on every send, since an email can order only once."

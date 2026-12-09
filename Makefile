@@ -11,10 +11,11 @@ COVERAGE_DIR := $(ARTIFACTS)/coverage-report
 COVERAGE_REPORT := $(COVERAGE_DIR)/index.html
 
 # Coverage report (ReportGenerator, a local tool: .config/dotnet-tools.json); the same exclusions as SonarQube, plus the migrations tool
+# and the code the compiler generates (the OpenAPI interceptors, GeneratedRegex), which SonarQube never sees
 # No merged coverage file (--no-artifact-post-processing): the merge would leave an empty TestResults folder in the root
 COBERTURA_COVERAGE := --coverage --coverage-output-format cobertura --no-artifact-post-processing
 REPORT_ASSEMBLY_FILTERS := +Archetypes.Api;+Aurore.Archetypes.*;-Aurore.Archetypes.Api.Tools.Migrations
-REPORT_CLASS_FILTERS := -Aurore.Archetypes.Api.App.Api.Playground.*;-Program
+REPORT_CLASS_FILTERS := -Aurore.Archetypes.Api.App.Api.Playground.*;-Program;-Microsoft.AspNetCore.OpenApi.Generated*;-System.Runtime.CompilerServices*;-System.Text.RegularExpressions.Generated*
 REPORTGENERATOR := dotnet tool run reportgenerator "-reports:$(TEST_RESULTS)/*.cobertura.xml" "-targetdir:$(COVERAGE_DIR)" "-reporttypes:Html;TextSummary" "-assemblyfilters:$(REPORT_ASSEMBLY_FILTERS)" "-classfilters:$(REPORT_CLASS_FILTERS)"
 
 # devsbx

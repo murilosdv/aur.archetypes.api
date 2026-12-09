@@ -15,7 +15,6 @@ services:
       Postgres__Host: sbx-postgres
       Email__Host: sbx-mailpit
       IdentityProvider__AuthorityUrl: http://sbx-keycloak:8080/realms/aurorelabs
-      HttpDependencies__Orders__ClientCredentials__TokenUrl: http://sbx-keycloak:8080/realms/aurorelabs/protocol/openid-connect/token
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080 && printf 'GET /health/live HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
       interval: 10s

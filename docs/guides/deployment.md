@@ -4,7 +4,7 @@
 
 ## The image
 
-The `Dockerfile` builds with the SDK image and runs on the ASP.NET image as the non-root user `app`, on port 8080. The build context is this repository. The foundation packages come from nuget.org, so the build needs no credentials. The solution file is the `SOLUTION` build argument. `Dockerfile.dockerignore` keeps the rest out of the context.
+The `Dockerfile` builds with the SDK image and runs on the ASP.NET image as the non-root user `app`, on port 8080. The build context is this repository. The foundation packages come from nuget.org, so the build needs no credentials. It restores and publishes only the application (`src/App.Api`, the `PROJECT` build argument), so the tests and tools stay out of the image and their project files do not invalidate the restore layer. `Dockerfile.dockerignore` keeps the rest out of the context.
 
 ```
 docker compose build

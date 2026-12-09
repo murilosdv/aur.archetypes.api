@@ -1,0 +1,54 @@
+name: PR check
+
+# Formatting, then every test against the devsbx of aur.devsbx (PostgreSQL and Keycloak with the realm the tests expect).
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Verify formatting matches .editorconfig
+        run: dotnet format Archetypes.Api.slnx --verify-no-changes
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Checkout the devsbx
+        uses: actions/checkout@v7
+        with:
+          repository: murilosdv/aur.devsbx
+          path: devsbx
+
+      # Keycloak runs as a non-root user and writes its database to data/keycloak/h2, which Docker would create owned by root.
+      - name: Prepare the Keycloak data folder
+        run: mkdir -p devsbx/data/keycloak/h2 && chmod -R 777 devsbx/data
+
+      - name: Start PostgreSQL and Keycloak
+        run: docker compose --file devsbx/docker-compose.yaml up --detach --wait sbx-postgres sbx-keycloak
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build and test
+        run: dotnet test --solution Archetypes.Api.slnx --configuration Release

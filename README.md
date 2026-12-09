@@ -41,6 +41,8 @@ make test                                             # starts the devsbx, every
 make wsl-test                                         # the same, in WSL (when Windows blocks the test binaries)
 ```
 
+A pull request runs the formatting check and every test, and must pass them before it can merge ([testing](./docs/instructions/testing.md#pull-requests)).
+
 ## Make it yours
 
 [Using this as a template](./docs/guides/using-as-a-template.md) lists what to rename, what to delete and what to replace.

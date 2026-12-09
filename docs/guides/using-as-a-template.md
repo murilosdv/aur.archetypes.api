@@ -8,7 +8,7 @@ This repository is meant to be copied. Do it in this order; build and run the te
 
 | What | Where |
 |---|---|
-| The solution | `Archetypes.Api.slnx` (file name, and `Makefile`, `README.md`, `docker-compose.yaml` that mention it, and the `SOLUTION` argument of the `Dockerfile`) |
+| The solution | `Archetypes.Api.slnx` (file name, and `Makefile`, `README.md` and `.github/workflows/pr-check.yaml` that mention it) |
 | The assembly and entry point | `AssemblyName` in `src/App.Api/App.Api.csproj` (`Archetypes.Api`) and `ENTRYPOINT ["dotnet", "Archetypes.Api.dll"]` in the `Dockerfile` |
 | Root namespace | `Aurore.Archetypes.Api.*` in every project (`RootNamespace` and `InternalsVisibleTo` in the csprojs, the test projects' namespaces) |
 | The service identity | `AppInformation` in `appsettings.json` (`Domain`, `Boundary`, `Component`, `Description`, `Maintainer`) and the staging and production files. These names go to telemetry, the OpenAPI title and the liveness answer. |
@@ -46,3 +46,5 @@ make test
 ```
 
 `AppSettingsFileTests` loads the real appsettings files strictly and checks that Production refuses development values, which is the quickest way to find a leftover.
+
+On GitHub, protect `main` the way this repository does: a ruleset on the default branch that blocks deletion and force pushes, requires linear history and a squashed pull request, and requires the checks `Conventional commit`, `Format` and `Test` on an up-to-date branch, with nobody allowed to bypass it. Copy it from this repository's settings (**Rules > Rulesets > Protect main**, export, then import in the new repository).

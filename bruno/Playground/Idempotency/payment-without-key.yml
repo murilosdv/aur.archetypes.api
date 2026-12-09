@@ -1,0 +1,23 @@
+info:
+  name: A required key that is missing
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/idempotency/payments"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "This endpoint requires the Idempotency-Key header: without it, a 400 and the endpoint does not run."

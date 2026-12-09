@@ -1,0 +1,23 @@
+info:
+  name: Delete the order
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{host}}/v1/playground/results/orders/{{resultsOrderId}}"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Result.Success as 204 No Content."

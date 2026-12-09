@@ -46,7 +46,7 @@ public sealed class AppSettingsValidator : AbstractValidator<AppSettings>
 
         RuleFor(x => x.ApiKeys).NotNull().SetValidator(new ApiKeysOptionsValidator(isProduction));
 
-        // Reported with the configuration key (HttpDependencies:Orders:BaseUrl), not a positional index.
+        // Reported with the configuration key (HttpDependencies:GitHub:BaseUrl), not a positional index.
         RuleFor(x => x.HttpDependencies).Custom((dependencies, context) =>
         {
             var validator = new HttpDependencyOptionsValidator(isProduction);
