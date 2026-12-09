@@ -8,6 +8,6 @@ Select the environment **Local**: `host` is the service as a container (`http://
 |---|---|
 | `Auth` | `Login bob` (editor and admin) and `Login alice` (reader). Run these first: they keep the tokens in the variables `bob` and `alice`, used by the other folders. |
 | `Blog` | One folder per resource, each one able to run on its own: `Authors` (the two profiles), `Posts` (draft, who can see it, publishing, lists, editing, deleting), `Comments` (makes its own post first; the report emails are read in the Mailpit of the devsbx, `http://127.0.0.1:8025`), `Feed`. Ids and the slug are kept from the answers, and each request asserts the status it should get. |
-| `Playground` | One folder per topic: `Auth`, `Caching`, `Dependencies`, `Diagnostics`, `Health`, `Idempotency`, `Layers`, `Pagination`, `RateLimiting`, `Timeouts`. The description of each request says what to look at. |
+| `Playground` | One folder per topic: `Auth`, `Caching`, `Dependencies`, `Diagnostics`, `Health`, `Idempotency`, `Layers`, `Pagination`, `RateLimiting`, `Results`, `Timeouts`. The description of each request says what to look at. |
 
 Needs the devsbx up (PostgreSQL, Keycloak and Mailpit), the service running and its database created (`make db-reset`, see [database](../docs/guides/database.md)). The folders can be run again and again: the profiles are a PUT and every run writes a new post (the idempotency keys are random).

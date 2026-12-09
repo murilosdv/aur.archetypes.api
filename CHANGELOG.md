@@ -19,6 +19,7 @@ Read [the instructions file](./docs/instructions/changelog.md) to learn what and
 - A [Bruno](https://www.usebruno.com) collection (`bruno`) in the OpenCollection YAML format with the sign-in requests, the blog story and the playground examples.
 - A Dockerfile (non-root, port 8080), a compose file for the devsbx, and `make test`, which starts the devsbx and runs every test with a coverage report. The foundation comes from nuget.org, so the image build needs no credentials.
 - Unit tests of the settings files and input rules, and integration tests against a real PostgreSQL and real Keycloak tokens.
+- Pull request checks, required before anything merges into `main`: Conventional Commits on the title and the commits, formatting, and every test against the devsbx.
 - Code conventions (files and folders, names, style, comments), and a `Shared` folder for what endpoints or features have in common.
 - Guides: architecture, the blog, authentication, adding a feature, settings, the database, running it, the playground, using the project as a template, and testing.
 - `Directory.Packages.props`: every NuGet version in one file (central package management), the foundation packages included (from nuget.org).

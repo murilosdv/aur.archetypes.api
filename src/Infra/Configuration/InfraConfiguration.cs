@@ -52,18 +52,6 @@ public static class InfraConfiguration
             .AddStandardHttpDependency(HttpDependencyNames.RandomUser, dependencies.GetRequired(HttpDependencyNames.RandomUser))
             .AddHttpMessageHandler<RandomUserSigningHandler>();
 
-        // Untyped, OAuth2 client credentials.
-        var orders = dependencies.GetRequired(HttpDependencyNames.Orders);
-        services
-            .AddStandardHttpDependency(HttpDependencyNames.Orders, orders)
-            .AddStandardClientCredentials(orders.ClientCredentials);
-
-        // Untyped, static API key header.
-        var inventory = dependencies.GetRequired(HttpDependencyNames.Inventory);
-        services
-            .AddStandardHttpDependency(HttpDependencyNames.Inventory, inventory)
-            .AddStandardApiKey(inventory.ApiKey);
-
         return services;
     }
 }

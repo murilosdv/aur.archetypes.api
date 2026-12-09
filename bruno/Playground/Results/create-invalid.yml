@@ -1,0 +1,29 @@
+info:
+  name: Invalid input as a 400
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/results/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{ "email": "not-an-email", "quantity": 0 }'
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "The request validator answers before the endpoint runs: one error per field."

@@ -1,0 +1,26 @@
+info:
+  name: A payment, replayed
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/idempotency/payments"
+  headers:
+    - name: Idempotency-Key
+      value: payment-key-0001
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Send it twice with the same key: the same id, the X-Payment-Provider header the endpoint added and Idempotency-Replayed: true on the second."

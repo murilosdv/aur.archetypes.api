@@ -1,0 +1,26 @@
+info:
+  name: A rule of the feature as a 409
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/results/orders/2/cancel"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body.code
+      operator: eq
+      value: order.cannot_cancel
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Order 2 is shipped: a FeatureValidator turns the failed rule into the CannotCancel error."

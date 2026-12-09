@@ -43,7 +43,6 @@ The devsbx Keycloak (realm `aurorelabs`) has what the tests and the Bruno collec
 |---|---|---|---|
 | `caller-alice`, `caller-carol`, `caller-dave` | client credentials (secret `local-dev-secret`) | `reader` | Machine callers; scopes `api.read` and `api.write`. |
 | `caller-bob` | client credentials | `admin`, `editor` | Machine caller that can write posts and delete. |
-| `aur-archetypes-api` | client credentials (secret `local-dev-secret`) | | This service as a caller of the Orders dependency; scope `orders.read`. |
 | `alice` (reader), `bob` (admin, editor) | users, password = name | | Signing in through the Scalar page (authorization code with PKCE, client `api-docs`). |
 
 There is no password grant. Get a token for a machine caller with the requests of the `Auth` folder of the [Bruno collection](../../bruno/README.md).

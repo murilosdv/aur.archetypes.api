@@ -1,0 +1,26 @@
+info:
+  name: Cancel the order
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/results/orders/{{resultsOrderId}}/cancel"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body.status
+      operator: eq
+      value: cancelled
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "Only a pending order can be cancelled."

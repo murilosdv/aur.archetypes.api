@@ -15,7 +15,7 @@ The Playground is not counted in the coverage of the project ([testing](../instr
 | `src/App.Api/Playground` | The whole folder: resources, endpoints and their `Shared` folders. |
 | `bruno/Playground` | The requests of the examples, a folder per topic. |
 | `src/Core/Clients/GitHub` | `IGitHubClient` and `GitHubUser`, for the dependencies example (`Core/Clients/Email` is not an example: the blog uses it). |
-| `src/Core/Constants/HttpDependencyNames.cs` | The names of the four upstream services. |
+| `src/Core/Constants/HttpDependencyNames.cs` | The names of the two upstream services. |
 | `src/Infra/Clients/GitHub`, `src/Infra/Clients/RandomUser` | `GitHubClient` and `RandomUserSigningHandler` (an outbound request signing example). `Infra/Clients/Email` stays. |
 | `tests/Tests.Integration/App.Api/Authentication` | `ApiKeyAuthenticationTests` and `KeycloakTokenTests`. |
 | `tests/Tests.Integration/Support` | `KeycloakFixture`, used only by `KeycloakTokenTests`. |
@@ -28,7 +28,6 @@ Those tests check that the application accepts real Keycloak tokens and its API 
 |---|---|
 | `src/App.Api/Configuration/ResourcesConfiguration.cs` | Remove the `using` of `Playground.Layers` and the layering filter. Keep `ProducesProblem(503)`. |
 | `src/Infra/Configuration/InfraConfiguration.cs` | Remove `AddAppHttpDependencies`, its call in `AddAppInfra` (return `services` after the health check) and the `using`s it needed. |
-| `tests/Tests/Core/Settings/AppSettingsFileTests.cs` | `ProductionRefusesTheDevelopmentDefaults` expects the two `HttpDependencies:Orders` keys to fail: remove those two lines. |
 | `docs/guides/adding-a-feature.md` | The sentence about the `Playground` folder. |
 
 ## Settings (`appsettings*.json`)
@@ -37,7 +36,7 @@ Used only by the examples:
 
 | Section | Entry | Used by |
 |---|---|---|
-| `HttpDependencies` | `RandomUser`, `GitHub`, `Orders`, `Inventory` (the whole section can go; it defaults to empty) | The dependencies example. `RandomUser` also has the health check `/health/status` lists. |
+| `HttpDependencies` | `RandomUser`, `GitHub` (the whole section can go; it defaults to empty) | The dependencies example. `RandomUser` also has the health check `/health/status` lists. |
 | `RequestPipeline:OutputCache:Policies` | `short` | The caching example. |
 | `RequestPipeline:RateLimiting:Policies` | `tests` | The rate limiting example. |
 

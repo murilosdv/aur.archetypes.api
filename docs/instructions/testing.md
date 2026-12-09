@@ -21,7 +21,7 @@ Our own logic, never the framework or a package: a test that would pass with our
 ## Services
 
 These tests use the real PostgreSQL and Keycloak because a fake only proves the fake works (SQL translation, the claims Keycloak really writes, how roles and scopes reach the application), from the devsbx:
-the infrastructure shared by every project of the machine (`aur.devsbx/docker-compose.yaml`). `make test` starts it first (nothing happens when it is already up); `dotnet test` on its own needs it running: `make sbx-up` starts it, `make sbx-down` removes its containers. It runs on its own, so nothing of it belongs to this repository. Without it the tests fail with a message saying what to start; they never skip, since a silent skip hides regressions.
+the infrastructure shared by every project of the machine (`aur.devsbx/docker-compose.yaml`). `make test` starts it first (nothing happens when it is already up); `dotnet test` on its own needs it running: `make sbx-up` starts it, `make sbx-down` stops its containers. It runs on its own, so nothing of it belongs to this repository. Without it the tests fail with a message saying what to start; they never skip, since a silent skip hides regressions.
 
 - **PostgreSQL** on `127.0.0.1:5432`, `postgres` / `postgres`. Each test class creates a database `archetypes_<guid>` from the model and drops it afterwards.
 - **Keycloak** at `http://127.0.0.1:8080`, realm `aurorelabs`, audience `api`, scopes `api.read` and `api.write`. Machine callers (client credentials, secret `local-dev-secret`): `caller-alice`, `caller-bob`, `caller-carol`, `caller-dave`, called alice, bob, carol and dave in the tests.
@@ -53,4 +53,10 @@ The number is about the code that matters, so three things are not counted, in t
 - **`Program.cs`:** the host start and its two crash handlers; the application tests start the real host.
 - **Constants** (`AppPatterns`, `AppErrors`): `[ExcludeFromCodeCoverage]`, as in the foundation.
 
+The code the compiler generates (the OpenAPI interceptors in `Microsoft.AspNetCore.OpenApi.Generated` and `System.Runtime.CompilerServices`, and `[GeneratedRegex]` in `System.Text.RegularExpressions.Generated`) is not ours either: the coverage report leaves it out, and SonarQube never sees it, since it analyses the source files.
+
 The generated migrations (`tools/Tools.Migrations/History`) are out of the analysis altogether. What needs a real server and has no test here (the SMTP sender) stays in the number on purpose.
+
+## Pull requests
+
+`main` takes changes only through a squashed pull request that is up to date with it and has passed `Conventional commit`, `Format` and `Test`; nobody can bypass it (the ruleset "Protect main" in the repository settings). [`pr-check.yaml`](../../.github/workflows/pr-check.yaml) checks the formatting and runs every test against the devsbx of `aur.devsbx` (PostgreSQL and Keycloak), checked out next to the code. [`conventional-commits.yaml`](../../.github/workflows/conventional-commits.yaml) checks the title and the commits with the foundation's shared action, in a workflow of its own so that editing the title re-runs only that check (an edit would otherwise re-run the others as skipped, and a skipped required check counts as passed). Nothing runs again after the merge: an up-to-date branch means what is merged is what was tested.

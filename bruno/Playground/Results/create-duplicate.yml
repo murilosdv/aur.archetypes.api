@@ -1,0 +1,32 @@
+info:
+  name: A conflict as a 409
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{host}}/v1/playground/results/orders"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{ "email": "ada@example.com", "quantity": 1 }'
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "409"
+    - expression: res.body.code
+      operator: eq
+      value: order.duplicate_email
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: "An ApplicationError of kind Conflict: the code says which rule failed."
