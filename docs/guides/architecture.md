@@ -39,7 +39,7 @@ HTTP ─► request pipeline (context, errors, security headers, CORS) ─► au
 - The **feature** decides: rules, who may do what, state changes. It returns a `Result`; failures are `AppErrors` values, not exceptions.
 - Unique conflicts that can race (the handle) are answered by the **unique violation decorator** from the unique indexes, not by check-then-insert.
 
-The foundation guides explain each step: [results and errors](https://github.com/murilosdv/aur.foundation/blob/main/docs/core/results-and-errors.md), [features](https://github.com/murilosdv/aur.foundation/blob/main/docs/core/features.md), [request pipeline](https://github.com/murilosdv/aur.foundation/blob/main/docs/aspnetcore/request-pipeline.md), [minimal endpoints](https://github.com/murilosdv/aur.foundation/blob/main/docs/aspnetcore/minimal-endpoints.md).
+The foundation guides explain each step: [results and errors](https://github.com/murilosdv/aur.foundation/blob/main/docs/core/results-and-errors.md), [features](https://github.com/murilosdv/aur.foundation/blob/main/docs/core/features.md), [request pipeline](https://github.com/murilosdv/aur.foundation/blob/main/docs/aspnetcore/request-pipeline.md), [minimal endpoints](https://github.com/murilosdv/aur.foundation/blob/main/docs/aspnetcore/minimal-endpoints.md). Every `AddStandard…` call in `Program.cs` takes additions or replacements (telemetry sources and exporters, health checks, auth schemes, resilience, Npgsql options) without dropping the rest: [standard, extend, override](https://github.com/murilosdv/aur.foundation/blob/main/docs/extending.md).
 
 ## Startup
 
